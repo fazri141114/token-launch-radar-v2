@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Launchline — Token Launch Radar</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="brand">
+    <span class="mark" aria-hidden="true"></span>
+    <div>
+      <h1>Launchline <span>token launch radar</span></h1>
+      <p>Pre-token protocols ranked by what their launch would be worth — and what to do about each one.</p>
+    </div>
+  </div>
+  <div class="mast-meta" id="mastMeta"></div>
+</header>
+
+<section class="formula" id="formula"></section>
+<section class="kpis" id="kpis"></section>
+
+<section class="accounting panel">
+  <div class="accounting-main">
+    <h2>Protocol accounting · every protocol accounted for</h2>
+    <div class="accounting-head" id="accountingHead"></div>
+    <div class="stack" id="accountingStack" role="img" aria-label="Protocol accounting bar"></div>
+    <ul class="legend" id="accountingLegend"></ul>
+    <p class="fineprint" id="accountingNote"></p>
+  </div>
+  <aside class="never">
+    <h3>Never ranked</h3>
+    <p id="neverRanked"></p>
+    <p class="fineprint">A board ranking these traded tokens as pre-token is not a working radar. They are priced as peers where their cap is usable, and named here so the ledger closes.</p>
+  </aside>
+</section>
+
+<section class="integrity" id="integrity" aria-label="Self checks"></section>
+
+<section class="evidence">
+  <article class="panel">
+    <h2>Value if it launches · terms in order</h2>
+    <table class="mini" id="valueTerms"></table>
+    <p class="fineprint" id="valueNote"></p>
+  </article>
+  <article class="panel">
+    <h2>Launch odds · terms in order</h2>
+    <table class="mini" id="oddsTerms"></table>
+    <p class="fineprint" id="oddsNote"></p>
+  </article>
+  <article class="panel">
+    <h2>Range honesty · what the bands mean</h2>
+    <table class="mini" id="rangeTable"></table>
+    <p class="fineprint" id="rangeNote"></p>
+    <h3 class="subhead">Odds calibration, out-of-fold</h3>
+    <table class="mini" id="calibration"></table>
+  </article>
+</section>
+
+<section class="controls panel" aria-label="Board controls">
+  <div class="chips" id="verdictChips"></div>
+  <label>Search <input id="search" type="search" placeholder="name, slug, category, chain"></label>
+  <label>Category <select id="categoryFilter"></select></label>
+  <label>Chain <select id="chainFilter"></select></label>
+  <label>Tier <select id="tierFilter">
+    <option value="">all tiers</option>
+    <option value="watchlist">watchlist</option>
+    <option value="off-list">off-list</option>
+    <option value="early">early</option>
+  </select></label>
+  <label>Sort <select id="sortBy">
+    <option value="rank">rank (implied value)</option>
+    <option value="odds">launch odds</option>
+    <option value="tvl">TVL</option>
+    <option value="net">net per hour</option>
+    <option value="growth">7-day growth</option>
+  </select></label>
+  <button id="reset" type="button">Reset</button>
+  <button id="downloadCsv" type="button">CSV</button>
+  <button id="downloadJson" type="button">JSON</button>
+  <div class="sandbox">
+    <span>Farm sandbox</span>
+    <label>Position <select id="position">
+      <option value="1000">$1,000</option>
+      <option value="3000">$3,000</option>
+      <option value="7500" selected>$7,500</option>
+      <option value="30000">$30,000</option>
+    </select></label>
+    <label>Drop share <input id="dropShare" type="range" min="3" max="18" step="0.5" value="8"> <output id="dropShareOut">8%</output></label>
+    <label>Horizon <select id="weeks">
+      <option value="4">4 weeks</option>
+      <option value="12" selected>12 weeks</option>
+      <option value="26">26 weeks</option>
+    </select></label>
+  </div>
+  <p class="fineprint" id="boardStatus"></p>
+</section>
+
+<main class="board-wrap" id="boardWrap">
+  <section class="panel board-panel">
+    <table class="board" id="boardTable">
+      <thead><tr>
+        <th># · range</th><th>Protocol</th><th class="num">TVL</th><th class="num">7d</th>
+        <th class="num">No-token age</th><th>Launch odds</th><th class="num">If it launches</th>
+        <th class="num">Implied · P25–P75</th><th>Verdict · net of fees</th><th class="num">Net / hour</th>
+      </tr></thead>
+      <tbody id="boardBody"></tbody>
+    </table>
+  </section>
+  <aside class="panel detail" id="detail" aria-live="polite"></aside>
+</main>
+
+<footer class="panel limits">
+  <h2>How to read this, and where it can be wrong</h2>
+  <div id="limits"></div>
+</footer>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
